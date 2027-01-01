@@ -1,22 +1,38 @@
-# Oleksandr Hetsko
+![Oleksandr Hetsko — Hosting, networking and automation](./infrastructure.svg)
 
-**Hosting & infrastructure** · [Axhost.eu](https://axhost.eu/)
+<p align="center">
+  <a href="https://micinek.dev/"><strong>micinek.dev ↗</strong></a> &nbsp; · &nbsp;
+  <a href="https://axhost.eu/">AxHost ↗</a> &nbsp; · &nbsp;
+  <a href="#cesky">Česky ↓</a>
+</p>
 
-I'm Oleksandr, also known as **axlikczz**. I'm interested in what happens between someone typing a domain name and a server sending back a response. That curiosity draws me to networking, server administration and automation.
+I'm **Oleksandr**, based in Brno, Czechia. I like figuring out how a request travels from a browser to a server. My favorite part is making the setup behind a short, memorable URL work reliably.
 
-### What I'm exploring
+## Featured project &nbsp; / &nbsp; [micinek.dev](https://micinek.dev/)
 
-| Area | Questions I like working on |
-| --- | --- |
-| Networking | When a service is slow, how can I tell whether the delay comes from DNS, the network or the application? |
-| Reliability | Which checks will catch a problem before users notice it? |
-| Automation | How can I rebuild a server from a clean installation without missing a step? |
+**One domain, two HTTPS connections.** The first version redirected visitors to a hosting address with a port number. I wanted people to stay on `micinek.dev`, with HTTPS on both sides of the proxy.
+
+| Layer | How it works |
+| :--- | :--- |
+| **DNS** | Cloudflare receives requests for `micinek.dev`. |
+| **Reverse proxy** | A Cloudflare Worker forwards the path and query string to AxHost over HTTPS. |
+| **Web hosting** | AxHost serves the site. The Worker returns the response under the original domain. |
 
 <details>
-<summary><strong>Česky · O mně</strong></summary>
+<summary><strong>Check the HTTP response</strong></summary>
 
-Jmenuji se Oleksandr Hetsko a na GitHubu mě najdeš jako **axlikczz**. Zajímá mě, co se děje od chvíle, kdy do prohlížeče zadáš doménu, až po odpověď serveru. Právě to mě přivedlo k sítím, správě serverů a automatizaci.
+Run this without following redirects. A direct response should show `200` and leave the redirect destination empty.
 
-Na hostingu mě baví hledat příčiny pomalé odezvy, přijít na to, jak včas odhalit výpadek, a zjednodušovat opakované nastavování serverů.
+~~~sh
+curl -sS -o /dev/null -w 'Status %{http_code} | Redirect %{redirect_url}\n' https://micinek.dev/
+~~~
 
 </details>
+
+<a id="cesky"></a>
+
+## Česky
+
+Jsem **Oleksandr Hetsko** z Brna. Zajímám se o hosting, sítě a automatizaci. Baví mě sledovat, kudy prochází požadavek z prohlížeče, a hledat příčinu, když se web chová jinak, než čekám.
+
+U [micinek.dev](https://micinek.dev/) mi vadilo, že se po otevření stránky v prohlížeči objevila adresa serveru s portem. Proto teď obsah z AxHostu načítá **Cloudflare Worker**. V adresním řádku zůstává moje doména a obě části spojení používají HTTPS.
